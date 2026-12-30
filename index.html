@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcard Kotoba PM Bab 3 (Hal 1–5)</title>
+<style>
+:root{--bg:#0b1224;--panel:#121d35;--blue:#5ba5ff;--cyan:#7de3ef;--text:#f4f7ff;--muted:#aab8d4;--green:#53d6a0;--red:#ff7c91;--yellow:#ffd166}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at top,#1b3158 0,#0b1224 60%);color:var(--text);min-height:100vh;padding:20px;transition:background .25s ease,color .25s ease}
+.wrap{max-width:850px;margin:auto}
+.top{position:sticky;top:10px;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px 16px;margin-bottom:14px;box-shadow:0 12px 30px #0004;backdrop-filter:blur(10px)}
+h1{font-size:clamp(23px,5vw,34px);margin:0}.sub{color:var(--muted);margin:7px 0 14px}
+.pill{background:#203454;border:1px solid #345178;border-radius:999px;padding:8px 13px;color:#dbeaff;font-size:14px}
+
+.deck-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 10px}
+.deck-tab{border:1px solid #38527a;background:#101b30;color:var(--muted);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.deck-tab:hover{filter:brightness(1.15)}
+.deck-tab.active{background:#203a63;border-color:var(--cyan);color:#fff}
+.deck-tab.tab-known.active{background:#12382c;border-color:var(--green);color:#8df0c5}
+.deck-tab.tab-missed.active{background:#3d1a26;border-color:var(--red);color:#ffb0bd}
+
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;align-items:center}
+button,select{border:1px solid #38527a;background:#1b2b49;color:var(--text);padding:11px 15px;border-radius:12px;font-size:15px;cursor:pointer;transition:all .15s}
+button:hover:not(:disabled){filter:brightness(1.15)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:linear-gradient(135deg,#428ce7,#54b9e8);border:0;color:#06152b;font-weight:700}
+button.good{border-color:#2a8068;color:#8df0c5}
+button.good.selected{background:#1a4f3d;border-color:var(--green);color:#fff}
+button.bad{border-color:#9c4a60;color:#ffb0bd}
+button.bad.selected{background:#522030;border-color:var(--red);color:#fff}
+button.toggle-on{background:#1f436e;border-color:var(--cyan);color:var(--cyan);font-weight:600}
+button.music-btn{border-color:#4b6fa3;background:#162948;color:var(--cyan);font-weight:600}
+button.music-btn.playing{background:#163d4a;border-color:var(--cyan);color:#fff}
+
+.page-select-wrap{position:relative;display:inline-flex;align-items:center}
+.page-select-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #38527a;background:#1b2b49;color:var(--text);padding:11px 15px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.page-select-btn.active-filter{border-color:var(--cyan);background:#183358;color:#fff}
+.page-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:290px;background:#101c33;border:1px solid #3d5d8a;border-radius:14px;padding:6px;box-shadow:0 16px 40px #0009;z-index:40}
+.page-menu.open{display:block}
+.page-option{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;font-size:14px;color:#dbeaff}
+.page-option:hover{background:#1c3256}
+.page-option.selected{background:#21406e;color:var(--cyan);font-weight:700}
+.page-opt-meta{font-size:12px;color:var(--muted)}
+
+.music-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}
+.source-switch{display:inline-flex;background:#0b1426;border:1px solid #2b4266;border-radius:10px;padding:3px;gap:3px}
+.source-btn{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700}
+.source-btn.active{background:#1d426c;color:var(--cyan)}
+.media-input{flex:1;min-width:210px;background:#0b1426;border:1px solid #355078;color:var(--text);padding:7px 11px;border-radius:9px;font-size:12px;outline:none}
+.media-input:focus{border-color:var(--cyan)}
+.media-status{width:100%;font-size:12px;color:var(--muted)}
+.media-status code{color:#b9d8ff;background:#162845;padding:1px 6px;border-radius:5px}
+.link-chip{font-size:12px;color:#8df0c5;text-decoration:none;border:1px solid #2a8068;background:#102b24;padding:6px 10px;border-radius:8px;font-weight:600}
+.link-chip:hover{filter:brightness(1.15)}
+.spotify-wrap{width:100%;margin-top:8px}
+.spotify-wrap.hidden{display:none}
+.spotify-wrap iframe{width:100%;height:152px;border:0;border-radius:12px}
+.spotify-note{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
+.music-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#101b30;border:1px solid #293e60;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--muted)}
+.music-bar input[type="range"]{accent-color:var(--cyan);cursor:pointer;width:100px}
+.yt-wrap{overflow:hidden;border-radius:12px;transition:all .3s ease;margin-top:8px;width:100%}
+.yt-wrap.hidden{height:0;width:0;opacity:0;pointer-events:none;margin:0}
+.yt-wrap iframe{width:100%;aspect-ratio:16/9;max-height:240px;border:0;border-radius:12px}
+
+.progress{height:8px;background:#263653;border-radius:99px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
+.card{perspective:1000px;min-height:340px;cursor:pointer}.inner{position:relative;min-height:340px;transform-style:preserve-3d;transition:transform .45s}.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #38527a;border-radius:24px;background:linear-gradient(145deg,#1b2c4c,#111b32);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;box-shadow:0 18px 45px #0005}
+.back{transform:rotateY(180deg);background:linear-gradient(145deg,#173d46,#14283c);border-color:#367c86}
+.label{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:700;text-transform:uppercase;margin-bottom:18px}
+.page-tag{position:absolute;top:18px;left:20px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#1a2f52;border:1px solid #3b6096;color:#b9d8ff}
+.status-badge{position:absolute;top:18px;right:20px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.status-badge.known{background:#12382c;border-color:var(--green);color:#8df0c5}
+.status-badge.missed{background:#3d1a26;border-color:var(--red);color:#ffb0bd}
+.jp{font-size:clamp(27px,7vw,46px);font-weight:750;line-height:1.35;overflow-wrap:anywhere}.kana{font-size:21px;color:#b9d8ff;margin-top:10px}.answer{font-size:clamp(24px,6vw,38px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.hint{color:var(--muted);font-size:14px;margin-top:22px}
+
+.empty-state{display:none;min-height:300px;border:1px dashed #38527a;border-radius:24px;background:#101b30;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:14px}
+.empty-state.show{display:flex}
+.nav{display:flex;justify-content:center;gap:10px;margin:18px 0}.nav button{min-width:105px}
+.rate{display:flex;justify-content:center;gap:12px;margin:12px 0 24px}.rate button{min-width:155px}
+.list{margin-top:25px;background:#101b30;border:1px solid #293e60;border-radius:18px;padding:16px}.list summary{cursor:pointer;font-weight:700}.list table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.list th,.list td{text-align:left;padding:9px 6px;border-bottom:1px solid #293e60}.list th{color:var(--cyan)}
+.badge-sm{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600}
+.badge-sm.known{background:#12382c;color:#8df0c5}
+.badge-sm.missed{background:#3d1a26;color:#ffb0bd}
+.badge-sm.new{background:#1f304d;color:#aab8d4}
+.page-pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#1a2f52;color:#b9d8ff;margin-left:6px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0}
+
+/* Theme Picker & Dynamic Button/Surface Theming */
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.save-btn{border:1px solid var(--accent-border);background:var(--accent-btn);color:var(--accent-text);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 18px #0003}
+.save-btn.saved{background:var(--green);border-color:var(--green);color:#062116}
+.theme-picker{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 10px}
+.theme-label{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
+.theme-dot{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff44;padding:0;cursor:pointer;transition:transform .15s,border-color .15s}
+.theme-dot:hover{transform:scale(1.12)}
+.theme-dot.active{border-color:#fff;box-shadow:0 0 0 2px #0006,0 0 8px #ffffff66;transform:scale(1.1)}
+
+body,
+body[data-theme="default"]{
+  background:radial-gradient(ellipse at top,#1b3158 0,#0b1224 60%);
+  --text:#f4f7ff;--muted:#aab8d4;--surface:#101b30;--surface-2:#1b2b49;--border:#38527a;
+  --accent-btn:linear-gradient(135deg,#428ce7,#54b9e8);--accent-border:#5ba5ff;--accent-text:#06152b;
+  --tab-active:#203a63;--pill-bg:#203454;--pill-text:#dbeaff
+}
+body[data-theme="red"]{
+  background:radial-gradient(ellipse at top,#c62828 0,#6e1010 65%);
+  --text:#fff5f5;--muted:#f7c6c6;--surface:#4a0d12;--surface-2:#6d151d;--border:#b84552;
+  --accent-btn:linear-gradient(135deg,#ff6b6b,#e53935);--accent-border:#ff8a80;--accent-text:#2b0407;
+  --tab-active:#8a1c26;--pill-bg:#5e1219;--pill-text:#ffe5e8
+}
+body[data-theme="lightgreen"]{
+  background:radial-gradient(ellipse at top,#a8e6cf 0,#6ec7a3 65%);
+  --text:#0d2b20;--muted:#1f4f3c;--surface:#e6f9f0;--surface-2:#ccf2e1;--border:#4ca87d;
+  --accent-btn:linear-gradient(135deg,#2eb872,#1b9963);--accent-border:#1b9963;--accent-text:#ffffff;
+  --tab-active:#9fe2c4;--pill-bg:#d5f4e6;--pill-text:#0d2b20
+}
+body[data-theme="blue"]{
+  background:radial-gradient(ellipse at top,#2980b9 0,#103f66 65%);
+  --text:#f0f8ff;--muted:#bddbf5;--surface:#0e2e4d;--surface-2:#174570;--border:#4a89c4;
+  --accent-btn:linear-gradient(135deg,#56b4ff,#2b8de0);--accent-border:#7cc4ff;--accent-text:#051c33;
+  --tab-active:#1f588c;--pill-bg:#163f66;--pill-text:#e3f2fd
+}
+body[data-theme="pink"]{
+  background:radial-gradient(ellipse at top,#f8a5c2 0,#c44569 65%);
+  --text:#fff5f8;--muted:#ffe0ea;--surface:#5c1932;--surface-2:#7d2345;--border:#d46a92;
+  --accent-btn:linear-gradient(135deg,#ff7aa2,#e64980);--accent-border:#ff9ebb;--accent-text:#2d0614;
+  --tab-active:#9c2c56;--pill-bg:#6e1e3c;--pill-text:#ffeaf1
+}
+body[data-theme="cream"]{
+  background:radial-gradient(ellipse at top,#fff8e7 0,#ebd9b4 65%);
+  --text:#3b2f1e;--muted:#6e5a3e;--surface:#fbf3e2;--surface-2:#f1e3c6;--border:#b89b6a;
+  --accent-btn:linear-gradient(135deg,#c9964c,#a8742d);--accent-border:#9e6c27;--accent-text:#ffffff;
+  --tab-active:#e3cfa6;--pill-bg:#f2e5ca;--pill-text:#3b2f1e
+}
+
+.pill{background:var(--pill-bg);border-color:var(--border);color:var(--pill-text)}
+.deck-tab,.page-select-btn,.page-menu,.music-bar,.list,.empty-state{background:var(--surface);border-color:var(--border)}
+.page-option{color:var(--text)}
+.page-option:hover{background:var(--surface-2)}
+.page-option.selected{background:var(--tab-active);color:var(--text)}
+.deck-tab.active{background:var(--tab-active);border-color:var(--accent-border);color:var(--text)}
+button,select{background:var(--surface-2);border-color:var(--border);color:var(--text)}
+button.primary{background:var(--accent-btn);border:0;color:var(--accent-text)}
+button.toggle-on{background:var(--tab-active);border-color:var(--accent-border);color:var(--text)}
+button.music-btn{background:var(--surface-2);border-color:var(--accent-border);color:var(--text)}
+button.music-btn.playing{background:var(--tab-active);border-color:var(--accent-border);color:var(--text)}
+.source-switch{background:var(--surface);border-color:var(--border)}
+.source-btn.active{background:var(--tab-active);color:var(--text)}
+.media-input{background:var(--surface);border-color:var(--border);color:var(--text)}
+.media-status code{background:var(--surface-2);color:var(--text)}
+.bar{background:var(--accent-btn)}
+body[data-theme="lightgreen"] .theme-dot.active, body[data-theme="cream"] .theme-dot.active{border-color:#111;box-shadow:0 0 0 2px #ffffffaa}
+
+@media(max-width:520px){body{padding:14px}.inner,.card{min-height:300px}.face{padding:20px}.nav button{min-width:0;flex:1}.rate button{min-width:0;flex:1}.page-menu{min-width:250px}}
+
+/* Liquid Glass 60fps (GPU-composited only: transform, opacity, backdrop-filter) */
+:root {
+  --glass-bg: rgba(16, 27, 48, 0.56);
+  --glass-bg-2: rgba(27, 43, 73, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.24);
+  --glass-shine: rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+body[data-theme="red"] {
+  --glass-bg: rgba(74, 13, 18, 0.56);
+  --glass-bg-2: rgba(109, 21, 29, 0.52);
+}
+body[data-theme="blue"] {
+  --glass-bg: rgba(14, 46, 77, 0.56);
+  --glass-bg-2: rgba(23, 69, 112, 0.52);
+}
+body[data-theme="pink"] {
+  --glass-bg: rgba(92, 25, 50, 0.56);
+  --glass-bg-2: rgba(125, 35, 69, 0.52);
+}
+body[data-theme="lightgreen"] {
+  --glass-bg: rgba(230, 249, 240, 0.62);
+  --glass-bg-2: rgba(204, 242, 225, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 20px rgba(13, 43, 32, 0.12);
+}
+body[data-theme="cream"] {
+  --glass-bg: rgba(251, 243, 226, 0.64);
+  --glass-bg-2: rgba(241, 227, 198, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.68);
+  --glass-shadow: 0 8px 20px rgba(59, 47, 30, 0.12);
+}
+
+.top, .music-bar, .list, .empty-state, .page-menu, .theme-picker {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  transform: translateZ(0);
+}
+
+button, select, .page-select-btn, .deck-tab, .save-btn, .link-chip {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg-2);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  will-change: transform;
+  transform: translateZ(0);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+button::after, .page-select-btn::after, .deck-tab::after, .save-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.04) 48%, transparent 72%);
+  opacity: 0.7;
+  pointer-events: none;
+  transform: translateZ(0);
+  transition: opacity 160ms ease;
+}
+
+button:hover:not(:disabled), .page-select-btn:hover:not(:disabled), .deck-tab:hover:not(:disabled), .save-btn:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+}
+button:hover:not(:disabled)::after, .page-select-btn:hover:not(:disabled)::after, .deck-tab:hover:not(:disabled)::after, .save-btn:hover:not(:disabled)::after {
+  opacity: 1;
+}
+button:active:not(:disabled), .page-select-btn:active:not(:disabled), .deck-tab:active:not(:disabled), .save-btn:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale3d(0.985, 0.985, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, select, .page-select-btn, .deck-tab, .save-btn, .link-chip,
+  button::after, .page-select-btn::after, .deck-tab::after, .save-btn::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* Subtle watermark */
+.wm-ramaxcodex {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.22;
+}
+
+
+.title-row { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.title-row h1 { display:inline-flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.wm-inline {
+  font-size:0.42em;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:lowercase;
+  color:var(--muted);
+  opacity:0.72;
+  user-select:none;
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="title-row"><h1>Kotoba PM Bab 3 <span class="wm-inline" aria-label="Watermark">ramaxcodex</span></h1></div>
+      <div class="sub" id="deckSub">Semua Halaman (1–5) • 204 kosakata • Flashcard hafalan</div>
+    </div>
+    <div class="top-right">
+      <button type="button" class="save-btn" id="saveTopBtn" title="Simpan progres hafalan & pengaturan ke browser / file">💾 Simpan</button>
+      <span class="pill" id="counter">Kartu 1 / 204</span>
+    </div>
+  </div>
+
+  <!-- Tab Filter Hafalan -->
+  <div class="deck-tabs" role="tablist" aria-label="Filter kartu">
+    <button class="deck-tab active" data-filter="all" id="tabAll">📚 Semua (204)</button>
+    <button class="deck-tab tab-missed" data-filter="missed" id="tabMissed">× Belum Hafal (0)</button>
+    <button class="deck-tab tab-known" data-filter="known" id="tabKnown">✓ Sudah Hafal (0)</button>
+  </div>
+
+  <div class="controls">
+    <!-- Pilihan Halaman berbentuk list dropdown -->
+    <div class="page-select-wrap" id="pageSelectWrap">
+      <button type="button" class="page-select-btn" id="pageSelectBtn" aria-expanded="false" aria-haspopup="listbox">
+        <span>📄 Halaman: Semua (1–5)</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="page-menu" id="pageMenu" role="listbox" aria-label="Pilih halaman">
+        <button type="button" class="page-option selected" role="option" data-page="all">
+          <span>📑 Semua Halaman (1–5)</span>
+          <span class="page-opt-meta">204 kata</span>
+        </button>
+        <button type="button" class="page-option" role="option" data-page="page1">
+          <span>📄 Halaman 1 (1–40)</span>
+          <span class="page-opt-meta">40 kata</span>
+        </button>
+        <button type="button" class="page-option" role="option" data-page="page2">
+          <span>📄 Halaman 2 (41–86)</span>
+          <span class="page-opt-meta">46 kata</span>
+        </button>
+        <button type="button" class="page-option" role="option" data-page="page3">
+          <span>📄 Halaman 3 (87–130)</span>
+          <span class="page-opt-meta">44 kata</span>
+        </button>
+        <button type="button" class="page-option" role="option" data-page="page4">
+          <span>📄 Halaman 4 (131–176)</span>
+          <span class="page-opt-meta">46 kata</span>
+        </button>
+        <button type="button" class="page-option" role="option" data-page="page5">
+          <span>📄 Halaman 5 (177–182 & 63–64)</span>
+          <span class="page-opt-meta">28 kata</span>
+        </button>
+      </div>
+    </div>
+
+    <select id="mode" aria-label="Mode kartu">
+      <option value="jp">Jepang → Indonesia</option>
+      <option value="id">Indonesia → Jepang</option>
+    </select>
+    <button id="shuffle">🔀 Acak: OFF</button>
+    <button id="reset">↺ Mulai ulang</button>
+    <button id="toggleMusic" class="music-btn" disabled>⏳ Memuat musik...</button>
+    <div class="theme-picker" role="group" aria-label="Pilih warna background">
+      <span class="theme-label">🎨 Tema:</span>
+      <button type="button" class="theme-dot active" data-theme="default" title="Default (Gelap)" style="background:linear-gradient(135deg,#1b3158,#0b1224)"></button>
+      <button type="button" class="theme-dot" data-theme="red" title="Merah" style="background:linear-gradient(135deg,#e53935,#8e0000)"></button>
+      <button type="button" class="theme-dot" data-theme="lightgreen" title="Hijau Muda" style="background:linear-gradient(135deg,#b2f2bb,#69db7c)"></button>
+      <button type="button" class="theme-dot" data-theme="blue" title="Biru" style="background:linear-gradient(135deg,#339af0,#1864ab)"></button>
+      <button type="button" class="theme-dot" data-theme="pink" title="Pink" style="background:linear-gradient(135deg,#fcc2d7,#e64980)"></button>
+      <button type="button" class="theme-dot" data-theme="cream" title="Cream" style="background:linear-gradient(135deg,#fff8e7,#e6cfa3)"></button>
+    </div>
+  </div>
+
+  <div class="music-bar">
+    <div class="music-top">
+      <div class="source-switch" role="tablist" aria-label="Sumber musik latar">
+        <button type="button" class="source-btn active" data-source="youtube" id="srcYt">▶ YouTube Musim</button>
+        <button type="button" class="source-btn" data-source="spotify" id="srcSpotify">🎧 Spotify</button>
+      </div>
+      <div id="ytControls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1">
+        <input type="text" id="ytInput" class="media-input" placeholder="Tempel link / ID video YouTube (cth. https://youtu.be/...)">
+        <button type="button" id="ytApply" style="padding:6px 12px;font-size:12px;border-radius:8px">Muat Video</button>
+        <label style="display:flex;align-items:center;gap:6px">
+          Vol: <input type="range" id="vol" min="0" max="100" value="40">
+        </label>
+        <button type="button" id="toggleVideo" style="padding:6px 10px;font-size:12px;border-radius:8px">Tampilkan Video</button>
+      </div>
+      <div id="spotifyControls" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;flex:1">
+        <input type="text" id="spotifyInput" class="media-input" placeholder="Tempel link / URI playlist, album, atau track Spotify...">
+        <button type="button" id="spotifyApply" style="padding:6px 12px;font-size:12px;border-radius:8px">Muat</button>
+        <a id="spotifyOpenApp" href="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M" target="_blank" rel="noopener noreferrer" class="link-chip">Buka di Spotify ↗</a>
+      </div>
+    </div>
+    <div id="ytStatus" class="media-status">Video aktif: <code>e9T3-4CW3yM</code> • Siap diputar</div>
+    <div id="ytWrap" class="yt-wrap hidden">
+      <div id="ytPlayer"></div>
+    </div>
+    <div id="spotifyWrap" class="spotify-wrap hidden">
+      <iframe id="spotifyFrame" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="spotify-note">Catatan: Embed Spotify di browser bisa terbatas preview jika belum login/sesuai kebijakan DRM. Untuk lagu penuh, gunakan YouTube di atas atau klik <b>Buka di Spotify</b>.</div>
+    </div>
+  </div>
+
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <div class="card" id="card" tabindex="0" role="button" aria-label="Klik untuk membalik kartu">
+    <div class="inner">
+      <div class="face front">
+        <span class="page-tag" id="frontPageTag">Hal. 1 • No. 1</span>
+        <span class="status-badge" id="frontBadge" style="display:none"></span>
+        <div class="label" id="frontLabel">Jepang • Tebak artinya</div>
+        <div class="jp" id="front"></div>
+        <div class="kana" id="frontKana"></div>
+        <div class="hint">Tap / klik kartu untuk melihat jawaban</div>
+      </div>
+      <div class="face back">
+        <span class="page-tag" id="backPageTag">Hal. 1 • No. 1</span>
+        <span class="status-badge" id="backBadge" style="display:none"></span>
+        <div class="label" id="backLabel">Bahasa Indonesia</div>
+        <div class="answer" id="back"></div>
+        <div class="kana" id="backKana"></div>
+        <div class="hint">Sudah ingat? Tandai di bawah</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <div style="font-size:38px">🎉</div>
+    <div id="emptyText" style="font-size:17px;font-weight:600">Tidak ada kartu di kategori ini.</div>
+    <button class="primary" id="backToAll">Kembali ke Semua Kartu</button>
+  </div>
+
+  <div class="nav" id="navControls">
+    <button id="prev">← Sebelumnya</button>
+    <button class="primary" id="flip">Lihat jawaban</button>
+    <button id="next">Berikutnya →</button>
+  </div>
+  <div class="rate" id="rateControls">
+    <button class="good" id="known">✓ Sudah hafal</button>
+    <button class="bad" id="missed">× Belum hafal</button>
+  </div>
+
+  <details class="list">
+    <summary id="listSummary">📖 Lihat daftar lengkap kosakata & status hafalan</summary>
+    <table>
+      <thead><tr><th>No.</th><th>Hal.</th><th>日本語 / ふりがな</th><th>Arti</th><th>Status</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </details>
+  <footer>Tips: Pilih halaman lewat menu dropdown <b>Halaman</b>, lalu filter hafalan di atas. Status hafalan tersimpan otomatis di browser ini. • WM: <b>ramaxcodex</b></footer>
+  <div class="wm-ramaxcodex" aria-hidden="true">ramaxcodex</div>
+</div>
+
+<script>
+const DECKS = {"all": [{"page": 1, "no": "1", "jp": "労働災害", "kana": "ろうどうさいがい", "id": "Kecelakaan industri"}, {"page": 1, "no": "2", "jp": "経験", "kana": "けいけん", "id": "Pengalaman"}, {"page": 1, "no": "3", "jp": "関係", "kana": "かんけい", "id": "Hubungan"}, {"page": 1, "no": "4", "jp": "未熟練作業者", "kana": "みじゅくれんさぎょうしゃ", "id": "Pekerja tidak terampil"}, {"page": 1, "no": "5", "jp": "未満", "kana": "みまん", "id": "Kurang dari"}, {"page": 1, "no": "6", "jp": "占める", "kana": "しめる", "id": "Menempati"}, {"page": 1, "no": "7", "jp": "割合", "kana": "わりあい", "id": "Setengah"}, {"page": 1, "no": "8", "jp": "一般社団法人日本労働安全衛生コンサルタント協会", "kana": "いっぱんしゃだんほうじんにほんろうどうあんぜんえいせいコンサルタントきょうかい", "id": "Japan Association of Safety and Health Consultants"}, {"page": 1, "no": "9", "jp": "製造業向け未熟練労働者に対する安全衛生教育マニュアル", "kana": "せいぞうぎょうむけみじゅくれんろうどうしゃにたいするあんぜんえいせいきょういくマニュアル", "id": "Manual Pendidikan Keselamatan dan Kesehatan untuk Pekerja Tidak Terampil di Industri Manufaktur"}, {"page": 1, "no": "10", "jp": "災害", "kana": "さいがい", "id": "Kecelakaan"}, {"page": 1, "no": "11", "jp": "慣れてない", "kana": "なれてない", "id": "Belum terbiasa"}, {"page": 1, "no": "12", "jp": "気が付いてない", "kana": "きがついてない", "id": "Tidak menyadarinya"}, {"page": 1, "no": "13", "jp": "多い順", "kana": "おおいじゅん", "id": "Kebanyakan / urutan terbanyak"}, {"page": 1, "no": "14", "jp": "転倒", "kana": "てんとう", "id": "Terpeleset / tersandung"}, {"page": 1, "no": "15", "jp": "はさまれ", "kana": "", "id": "Terjepit"}, {"page": 1, "no": "16", "jp": "巻き込まれ", "kana": "まきこまれ", "id": "Terjerat"}, {"page": 1, "no": "17", "jp": "切れる", "kana": "きれる", "id": "Terpotong"}, {"page": 1, "no": "18", "jp": "擦れ", "kana": "こすれ", "id": "Teriris"}, {"page": 1, "no": "19", "jp": "主な", "kana": "おもな", "id": "Utama"}, {"page": 1, "no": "20", "jp": "つまずいたり", "kana": "", "id": "Tersandung atau tersandung"}, {"page": 1, "no": "21", "jp": "墜落", "kana": "ついらく", "id": "Menggelinding"}, {"page": 1, "no": "22", "jp": "打った", "kana": "うった", "id": "Patah"}, {"page": 1, "no": "23", "jp": "つぶれた", "kana": "", "id": "Patah"}, {"page": 1, "no": "24", "jp": "さまって", "kana": "", "id": "Tersangkut"}, {"page": 1, "no": "25", "jp": "つまった", "kana": "", "id": "Tersumbat"}, {"page": 1, "no": "26", "jp": "捻挫します", "kana": "ねんざします", "id": "Terkilir"}, {"page": 1, "no": "27", "jp": "やけど", "kana": "", "id": "Terbakar"}, {"page": 1, "no": "28", "jp": "全身", "kana": "ぜんしん", "id": "Seluruh tubuh"}, {"page": 1, "no": "29", "jp": "腰痛", "kana": "ようつう", "id": "Sakit pinggang"}, {"page": 1, "no": "30", "jp": "繰り返す", "kana": "くりかえす", "id": "Berulang kali"}, {"page": 1, "no": "31", "jp": "熱中症", "kana": "ねっちゅうしょう", "id": "Sengatan panas"}, {"page": 1, "no": "32", "jp": "体内の水分", "kana": "たいないのすいぶん", "id": "Keseimbangan air"}, {"page": 1, "no": "33", "jp": "塩分のバランス", "kana": "えんぶんのバランス", "id": "Keseimbangan garam"}, {"page": 1, "no": "34", "jp": "体温", "kana": "たいおん", "id": "Suhu tubuh"}, {"page": 1, "no": "35", "jp": "崩れる", "kana": "くずれる", "id": "Terganggu"}, {"page": 1, "no": "36", "jp": "激突", "kana": "げきとつ", "id": "Benturan"}, {"page": 1, "no": "37", "jp": "移動中", "kana": "いどうちゅう", "id": "Sedang bergerak"}, {"page": 1, "no": "38", "jp": "目標", "kana": "もくひょう", "id": "Tujuan"}, {"page": 1, "no": "39", "jp": "活動", "kana": "かつどう", "id": "Kegiatan / aktivitas"}, {"page": 1, "no": "40", "jp": "順書", "kana": "じゅんしょ", "id": "Prosedur"}, {"page": 2, "no": "41", "jp": "保ちます", "kana": "たもちます", "id": "menjaga"}, {"page": 2, "no": "42", "jp": "道具", "kana": "どうぐ", "id": "peralatan"}, {"page": 2, "no": "43", "jp": "動線", "kana": "どうせん", "id": "aliran kerja"}, {"page": 2, "no": "44", "jp": "枠", "kana": "わく", "id": "bingkai"}, {"page": 2, "no": "45", "jp": "故障", "kana": "こしょう", "id": "rusak/kerusakan"}, {"page": 2, "no": "46", "jp": "感染症", "kana": "かんせんしょう", "id": "penyakit infeksi"}, {"page": 2, "no": "47", "jp": "保護メガネ", "kana": "保護メガネ", "id": "Kacamata pelindung"}, {"page": 2, "no": "48", "jp": "耳栓", "kana": "みみせん", "id": "Penutup telinga"}, {"page": 2, "no": "49", "jp": "ゴム手袋", "kana": "ゴムてぶくろ", "id": "Sarung tangan karet"}, {"page": 2, "no": "50", "jp": "ミトン手袋", "kana": "ミトンてぶくろ", "id": "Sarung tangan mitten"}, {"page": 2, "no": "51", "jp": "耐熱エプロン", "kana": "たいねつアプロン", "id": "Celemek tahan panas"}, {"page": 2, "no": "52", "jp": "メクセル手袋", "kana": "メクセルてぶくろ", "id": "Sarung tangan mexel"}, {"page": 2, "no": "53", "jp": "安全靴", "kana": "あんぜんぐつ", "id": "Sepatu keselamatan"}, {"page": 2, "no": "54", "jp": "くさり手袋", "kana": "くさりてぶくろ", "id": "Sarung tangan besi"}, {"page": 2, "no": "55", "jp": "カバー付き長靴", "kana": "カバーつきながぐつ", "id": "Sepatu bot dengan penutup"}, {"page": 2, "no": "56", "jp": "高所場所", "kana": "こうしょばしょ", "id": "tempat yang tinggi"}, {"page": 2, "no": "57", "jp": "薬品", "kana": "やくひん", "id": "obat"}, {"page": 2, "no": "58", "jp": "微粉", "kana": "びふん", "id": "bubuk halus"}, {"page": 2, "no": "59", "jp": "高圧洗浄", "kana": "こうあつせんじょう", "id": "pencucian bertekanan tinggi"}, {"page": 2, "no": "60", "jp": "液体", "kana": "えきたい", "id": "cairan"}, {"page": 2, "no": "61", "jp": "騒音", "kana": "そうおん", "id": "kebisingan"}, {"page": 2, "no": "62", "jp": "繊維", "kana": "せんい", "id": "serat"}, {"page": 2, "no": "63", "jp": "編み", "kana": "あみ", "id": "rajutan"}, {"page": 2, "no": "64", "jp": "つま先", "kana": "つまさき", "id": "jari kaki"}, {"page": 2, "no": "65", "jp": "かかとに", "kana": "", "id": "dengan tumit"}, {"page": 2, "no": "66", "jp": "鋼板", "kana": "こうばん", "id": "pelat baja"}, {"page": 2, "no": "67", "jp": "装着", "kana": "そうちゃく", "id": "lampiran"}, {"page": 2, "no": "68", "jp": "ステンレス鋼", "kana": "ステンレスこう", "id": "besi tahan karat"}, {"page": 2, "no": "69", "jp": "耐油", "kana": "たいゆ", "id": "tahan minyak"}, {"page": 2, "no": "70", "jp": "靴底", "kana": "くつぞこ", "id": "sol sepatu"}, {"page": 2, "no": "71", "jp": "上部", "kana": "じょうぶ", "id": "bagian atas"}, {"page": 2, "no": "72", "jp": "難聴", "kana": "なんちょう", "id": "gangguan pendengaran"}, {"page": 2, "no": "73", "jp": "共同", "kana": "きょうどう", "id": "kerja sama"}, {"page": 2, "no": "74", "jp": "よそ見", "kana": "よそみ", "id": "mengalihkan pandangan"}, {"page": 2, "no": "75", "jp": "無駄話", "kana": "ムダはなし", "id": "pembicaraan kosong"}, {"page": 2, "no": "76", "jp": "横断方法", "kana": "おうだんほうほう", "id": "metode penyeberangan"}, {"page": 2, "no": "77", "jp": "指差呼称", "kana": "しさこしょう", "id": "tunjuk dan ucap"}, {"page": 2, "no": "78", "jp": "合図", "kana": "あいず", "id": "tanda/isyarat"}, {"page": 2, "no": "79", "jp": "信号", "kana": "しんご", "id": "sinyal"}, {"page": 2, "no": "80", "jp": "標識", "kana": "ひょうしき", "id": "tanda"}, {"page": 2, "no": "81", "jp": "作業対象", "kana": "さぎょうたいしょう", "id": "benda kerja"}, {"page": 2, "no": "82", "jp": "理解する", "kana": "りかいする", "id": "memahami"}, {"page": 2, "no": "83", "jp": "補足資料", "kana": "ほそくしりょう", "id": "materi tambahan"}, {"page": 2, "no": "84", "jp": "参照", "kana": "さんしょう", "id": "referensi"}, {"page": 2, "no": "85", "jp": "落ち着いて", "kana": "おちついて", "id": "tenang"}, {"page": 2, "no": "86", "jp": "無理", "kana": "むり", "id": "memaksakan diri"}, {"page": 3, "no": "87", "jp": "始業前点検", "kana": "しぎょうまえてんけん", "id": "inspeksi pra-operasional"}, {"page": 3, "no": "88", "jp": "異常", "kana": "いじょう", "id": "kelainan"}, {"page": 3, "no": "89", "jp": "安定", "kana": "あんてい", "id": "stabil"}, {"page": 3, "no": "90", "jp": "振動", "kana": "しんどう", "id": "getaran"}, {"page": 3, "no": "91", "jp": "ボルト", "kana": "", "id": "baut"}, {"page": 3, "no": "92", "jp": "ネジ", "kana": "", "id": "sekrup"}, {"page": 3, "no": "93", "jp": "部品", "kana": "びひん", "id": "suku cadang"}, {"page": 3, "no": "94", "jp": "点灯", "kana": "てんとう", "id": "dinyalakan"}, {"page": 3, "no": "95", "jp": "消灯", "kana": "しょうとう", "id": "dimatikan"}, {"page": 3, "no": "96", "jp": "対応", "kana": "たいおう", "id": "tindakan"}, {"page": 3, "no": "97", "jp": "停止", "kana": "ていし", "id": "berhenti"}, {"page": 3, "no": "98", "jp": "取り除く", "kana": "とりのぞく", "id": "mengatasi"}, {"page": 3, "no": "99", "jp": "電源", "kana": "でんげん", "id": "tombol daya"}, {"page": 3, "no": "100", "jp": "非常停止ボタン", "kana": "ひじょうていしボタン", "id": "tombol stop darurat"}, {"page": 3, "no": "101", "jp": "操作盤", "kana": "そうさばん", "id": "panel kontrol"}, {"page": 3, "no": "102", "jp": "安全装置", "kana": "あんぜんそうち", "id": "alat pengaman"}, {"page": 3, "no": "103", "jp": "自動的", "kana": "じどうてき", "id": "secara otomatis"}, {"page": 3, "no": "104", "jp": "仕組み", "kana": "しくみ", "id": "struktur"}, {"page": 3, "no": "105", "jp": "フェールセーフ", "kana": "", "id": "gagal-aman"}, {"page": 3, "no": "106", "jp": "修理", "kana": "しゅうり", "id": "memperbaiki"}, {"page": 3, "no": "107", "jp": "チェーン", "kana": "", "id": "rantai"}, {"page": 3, "no": "108", "jp": "故障対応中", "kana": "こしょうたいおうちゅう", "id": "sedang diperbaiki"}, {"page": 3, "no": "109", "jp": "メンテナンス", "kana": "", "id": "pemeliharaan"}, {"page": 3, "no": "110", "jp": "計画", "kana": "けいかく", "id": "rencana"}, {"page": 3, "no": "111", "jp": "整備", "kana": "せいび", "id": "pemeliharaan"}, {"page": 3, "no": "112", "jp": "生産", "kana": "せいさん", "id": "produksi"}, {"page": 3, "no": "113", "jp": "塩素系の洗剤", "kana": "えんそけいのせんざい", "id": "detergen berbahan dasar klorin"}, {"page": 3, "no": "114", "jp": "酸性洗剤", "kana": "さんせいせんざい", "id": "detergen asam"}, {"page": 3, "no": "115", "jp": "有毒な塩素 ガス", "kana": "ゆうどくなえんそガス", "id": "gas klorin beracun"}, {"page": 3, "no": "116", "jp": "発生", "kana": "はっせい", "id": "menghasilkan"}, {"page": 3, "no": "117", "jp": "消毒用アルコール", "kana": "しょうどくようアルコール", "id": "Alkohol disinfektan"}, {"page": 3, "no": "118", "jp": "同時に", "kana": "どうじに", "id": "pada saat yang sama"}, {"page": 3, "no": "119", "jp": "火災", "kana": "かさい", "id": "kebakaran"}, {"page": 3, "no": "120", "jp": "異常事態", "kana": "いじょうじたい", "id": "situasi abnormal"}, {"page": 3, "no": "121", "jp": "判断", "kana": "はんだん", "id": "keputusan"}, {"page": 3, "no": "122", "jp": "二次災害", "kana": "にじさいがい", "id": "kecelakaan sekunder"}, {"page": 3, "no": "123", "jp": "定期的", "kana": "てきてき", "id": "secara rutin"}, {"page": 3, "no": "124", "jp": "日頃", "kana": "ひごろ", "id": "setiap hari"}, {"page": 3, "no": "125", "jp": "訓練", "kana": "くんれん", "id": "pelatihan"}, {"page": 3, "no": "126", "jp": "避難訓練", "kana": "ひなんくんれん", "id": "latihan evakuasi"}, {"page": 3, "no": "127", "jp": "想定した避難訓練", "kana": "そうていしたひなんくんれん", "id": "latihan evakuasi bencana"}, {"page": 3, "no": "128", "jp": "レバーが ぐらぐらします", "kana": "", "id": "Tuasnya bergetar"}, {"page": 3, "no": "129", "jp": "事例", "kana": "じれい", "id": "kasus"}, {"page": 3, "no": "130", "jp": "社内", "kana": "しゃない", "id": "Di dalam perusahaan"}, {"page": 4, "no": "131", "jp": "身近", "kana": "みじか", "id": "diri sendiri"}, {"page": 4, "no": "132", "jp": "社外", "kana": "しゃがい", "id": "Di luar perusahaan"}, {"page": 4, "no": "133", "jp": "ヒヤリ・ハット", "kana": "", "id": "nyaris celaka"}, {"page": 4, "no": "134", "jp": "ハインリッヒの法則", "kana": "ハインリッヒのほうりつ", "id": "hukum hennrich"}, {"page": 4, "no": "135", "jp": "体験した", "kana": "たいけんした", "id": "mengalami"}, {"page": 4, "no": "136", "jp": "危険予知訓練", "kana": "きけんよちくんれん", "id": "Latihan Prediksi Bahaya"}, {"page": 4, "no": "137", "jp": "実際", "kana": "じっさい", "id": "sebenarnya"}, {"page": 4, "no": "138", "jp": "潜在的な危険", "kana": "せんざいてきなきけん", "id": "potensi bahaya"}, {"page": 4, "no": "139", "jp": "酸欠になる", "kana": "さんけつになる", "id": "kekurangan oksigen"}, {"page": 4, "no": "140", "jp": "有害物にやられる", "kana": "ゆうがいぶつやられる", "id": "terkena zat berbahaya"}, {"page": 4, "no": "141", "jp": "状況", "kana": "じょうきょう", "id": "situasi"}, {"page": 4, "no": "142", "jp": "対策", "kana": "たいさく", "id": "penanganan"}, {"page": 4, "no": "143", "jp": "姿勢", "kana": "しせい", "id": "sikap"}, {"page": 4, "no": "144", "jp": "イラスト", "kana": "", "id": "ilustrasi"}, {"page": 4, "no": "145", "jp": "示した", "kana": "しめした", "id": "diindikasikan"}, {"page": 4, "no": "146", "jp": "警戒", "kana": "けいかい", "id": "kewaspadaan"}, {"page": 4, "no": "147", "jp": "積まれた", "kana": "つまれた", "id": "menumpuk"}, {"page": 4, "no": "148", "jp": "煮物", "kana": "にもの", "id": "makanan rebus"}, {"page": 4, "no": "149", "jp": "ガスコンロ", "kana": "", "id": "Tungku gas"}, {"page": 4, "no": "150", "jp": "室内", "kana": "しつない", "id": "dalam"}, {"page": 4, "no": "151", "jp": "トレー", "kana": "", "id": "baki"}, {"page": 4, "no": "152", "jp": "両手", "kana": "りょうて", "id": "kedua tangan"}, {"page": 4, "no": "153", "jp": "通路", "kana": "つうろ", "id": "lorong / jalan"}, {"page": 4, "no": "154", "jp": "空箱", "kana": "からばこ", "id": "kotak kosong"}, {"page": 4, "no": "155", "jp": "つまずき", "kana": "", "id": "tersandung"}, {"page": 4, "no": "156", "jp": "転倒", "kana": "てんとう", "id": "jatuh"}, {"page": 4, "no": "157", "jp": "重ねて", "kana": "かさねて", "id": "tumpuk"}, {"page": 4, "no": "158", "jp": "数", "kana": "かず", "id": "jumlah"}, {"page": 4, "no": "159", "jp": "突然", "kana": "とつぜん", "id": "tiba-tiba"}, {"page": 4, "no": "160", "jp": "異物の除去", "kana": "いぶつのじょきょ", "id": "mengeluarkan benda asing"}, {"page": 4, "no": "161", "jp": "確実", "kana": "かくじつ", "id": "pastikan"}, {"page": 4, "no": "162", "jp": "作業台", "kana": "さぎょうだい", "id": "meja kerja"}, {"page": 4, "no": "163", "jp": "押し板", "kana": "おしいた", "id": "papan dorong"}, {"page": 4, "no": "164", "jp": "止金具", "kana": "とめかなぐ", "id": "pengikat / pengunci"}, {"page": 4, "no": "165", "jp": "鉄板", "kana": "てっぱん", "id": "plat besi"}, {"page": 4, "no": "166", "jp": "鍋", "kana": "なべ", "id": "panci"}, {"page": 4, "no": "167", "jp": "釜", "kana": "かま", "id": "ketel"}, {"page": 4, "no": "168", "jp": "膝", "kana": "ひざ", "id": "lutut"}, {"page": 4, "no": "169", "jp": "曲げて", "kana": "まげて", "id": "membengkokkan"}, {"page": 4, "no": "170", "jp": "抱えて", "kana": "かかえて", "id": "tahan, peluk"}, {"page": 4, "no": "171", "jp": "伸ばす", "kana": "のばす", "id": "menggeliat, memanjangkan"}, {"page": 4, "no": "172", "jp": "生あん工程", "kana": "せいあんこうてい", "id": "proses pasta kacang mentah"}, {"page": 4, "no": "173", "jp": "診断", "kana": "しんだん", "id": "diagnosa"}, {"page": 4, "no": "174", "jp": "汗", "kana": "あせ", "id": "keringat"}, {"page": 4, "no": "175", "jp": "安静", "kana": "あんせい", "id": "istirahat"}, {"page": 4, "no": "176", "jp": "緩める", "kana": "ゆるめる", "id": "melonggarkan"}, {"page": 5, "no": "177", "jp": "脇の下", "kana": "わきのした", "id": "ketiak"}, {"page": 5, "no": "178", "jp": "足の付け根", "kana": "あしのつけね", "id": "pangkal kaki"}, {"page": 5, "no": "179", "jp": "スポーツドリンク", "kana": "", "id": "minuman olahraga"}, {"page": 5, "no": "180", "jp": "激突", "kana": "げきとつ", "id": "Bentrokan / tabrakan"}, {"page": 5, "no": "181", "jp": "一時停止", "kana": "いちじていし", "id": "berhenti sementara"}, {"page": 5, "no": "182", "jp": "運転者", "kana": "うんてんしゃ", "id": "pengemudi"}, {"page": 5, "no": "63-64 • 1", "jp": "立入禁止", "kana": "たちいりきんし", "id": "dilarangan masuk"}, {"page": 5, "no": "63-64 • 2", "jp": "走ることを禁止", "kana": "はしることをきんし", "id": "dilarang berlari"}, {"page": 5, "no": "63-64 • 3", "jp": "開放厳禁", "kana": "かいほうげんきん", "id": "dilarang keras untuk dibuka"}, {"page": 5, "no": "63-64 • 4", "jp": "手で触れることを禁止す", "kana": "てでふれることをきんし", "id": "dilarang menyentuh dengan tangan"}, {"page": 5, "no": "63-64 • 5", "jp": "点検中", "kana": "てんけんちゅう", "id": "sedang diperiksa"}, {"page": 5, "no": "63-64 • 6", "jp": "スイッチをいれるな", "kana": "", "id": "jangan hidupkan saklarnya"}, {"page": 5, "no": "63-64 • 7", "jp": "手を触れるな", "kana": "てをふれるな", "id": "Jangan sentuh"}, {"page": 5, "no": "63-64 • 8", "jp": "はさまれ注意", "kana": "はさまれちゅうい", "id": "Hati-hati terjepit"}, {"page": 5, "no": "63-64 • 9", "jp": "火傷注意", "kana": "やけどちゅうい", "id": "Hati-hati terhadap luka bakar"}, {"page": 5, "no": "63-64 • 10", "jp": "高温注意", "kana": "こうおんちゅうい", "id": "Hati-hati terhadap suhu tinggi"}, {"page": 5, "no": "63-64 • 11", "jp": "足元注意", "kana": "あしもとちゅうい", "id": "Perhatikan langkahmu"}, {"page": 5, "no": "63-64 • 12", "jp": "危険転倒注意", "kana": "きけんてんとうちゅうい", "id": "Bahaya terjatuh"}, {"page": 5, "no": "63-64 • 13", "jp": "開口部注意", "kana": "かいこうぶちゅうい", "id": "Hati-hati dengan bukaan"}, {"page": 5, "no": "63-64 • 14", "jp": "転落注意", "kana": "てんらくちゅうい", "id": "Hati-hati agar tidak jatuh"}, {"page": 5, "no": "63-64 • 15", "jp": "切断注意", "kana": "せつだんちゅうい", "id": "Hati-hati dalam memotong"}, {"page": 5, "no": "63-64 • 16", "jp": "回転物に手をだすな", "kana": "かいてんもんてをだすな", "id": "Jangan menyentuh benda berputar"}, {"page": 5, "no": "63-64 • 17", "jp": "感電注意", "kana": "かんでんちゅうい", "id": "Hati-hati terhadap sengatan listrik"}, {"page": 5, "no": "63-64 • 18", "jp": "頭上注意", "kana": "ずじょうちゅうい", "id": "perhatikan kepalamu"}, {"page": 5, "no": "63-64 • 19", "jp": "ゴーグル着用", "kana": "ゴーグルちゃくよう", "id": "Mengenakan kacamata"}, {"page": 5, "no": "63-64 • 20", "jp": "保護メガネ着用", "kana": "ほごめがねちゃくよう", "id": "Kenakan kacamata pengaman"}, {"page": 5, "no": "63-64 • 21", "jp": "非常口", "kana": "ひじょうぐち", "id": "pintu darurat"}, {"page": 5, "no": "63-64 • 22", "jp": "消火器", "kana": "しょうかき", "id": "alat pemadam api"}], "page1": [{"page": 1, "no": "1", "jp": "労働災害", "kana": "ろうどうさいがい", "id": "Kecelakaan industri"}, {"page": 1, "no": "2", "jp": "経験", "kana": "けいけん", "id": "Pengalaman"}, {"page": 1, "no": "3", "jp": "関係", "kana": "かんけい", "id": "Hubungan"}, {"page": 1, "no": "4", "jp": "未熟練作業者", "kana": "みじゅくれんさぎょうしゃ", "id": "Pekerja tidak terampil"}, {"page": 1, "no": "5", "jp": "未満", "kana": "みまん", "id": "Kurang dari"}, {"page": 1, "no": "6", "jp": "占める", "kana": "しめる", "id": "Menempati"}, {"page": 1, "no": "7", "jp": "割合", "kana": "わりあい", "id": "Setengah"}, {"page": 1, "no": "8", "jp": "一般社団法人日本労働安全衛生コンサルタント協会", "kana": "いっぱんしゃだんほうじんにほんろうどうあんぜんえいせいコンサルタントきょうかい", "id": "Japan Association of Safety and Health Consultants"}, {"page": 1, "no": "9", "jp": "製造業向け未熟練労働者に対する安全衛生教育マニュアル", "kana": "せいぞうぎょうむけみじゅくれんろうどうしゃにたいするあんぜんえいせいきょういくマニュアル", "id": "Manual Pendidikan Keselamatan dan Kesehatan untuk Pekerja Tidak Terampil di Industri Manufaktur"}, {"page": 1, "no": "10", "jp": "災害", "kana": "さいがい", "id": "Kecelakaan"}, {"page": 1, "no": "11", "jp": "慣れてない", "kana": "なれてない", "id": "Belum terbiasa"}, {"page": 1, "no": "12", "jp": "気が付いてない", "kana": "きがついてない", "id": "Tidak menyadarinya"}, {"page": 1, "no": "13", "jp": "多い順", "kana": "おおいじゅん", "id": "Kebanyakan / urutan terbanyak"}, {"page": 1, "no": "14", "jp": "転倒", "kana": "てんとう", "id": "Terpeleset / tersandung"}, {"page": 1, "no": "15", "jp": "はさまれ", "kana": "", "id": "Terjepit"}, {"page": 1, "no": "16", "jp": "巻き込まれ", "kana": "まきこまれ", "id": "Terjerat"}, {"page": 1, "no": "17", "jp": "切れる", "kana": "きれる", "id": "Terpotong"}, {"page": 1, "no": "18", "jp": "擦れ", "kana": "こすれ", "id": "Teriris"}, {"page": 1, "no": "19", "jp": "主な", "kana": "おもな", "id": "Utama"}, {"page": 1, "no": "20", "jp": "つまずいたり", "kana": "", "id": "Tersandung atau tersandung"}, {"page": 1, "no": "21", "jp": "墜落", "kana": "ついらく", "id": "Menggelinding"}, {"page": 1, "no": "22", "jp": "打った", "kana": "うった", "id": "Patah"}, {"page": 1, "no": "23", "jp": "つぶれた", "kana": "", "id": "Patah"}, {"page": 1, "no": "24", "jp": "さまって", "kana": "", "id": "Tersangkut"}, {"page": 1, "no": "25", "jp": "つまった", "kana": "", "id": "Tersumbat"}, {"page": 1, "no": "26", "jp": "捻挫します", "kana": "ねんざします", "id": "Terkilir"}, {"page": 1, "no": "27", "jp": "やけど", "kana": "", "id": "Terbakar"}, {"page": 1, "no": "28", "jp": "全身", "kana": "ぜんしん", "id": "Seluruh tubuh"}, {"page": 1, "no": "29", "jp": "腰痛", "kana": "ようつう", "id": "Sakit pinggang"}, {"page": 1, "no": "30", "jp": "繰り返す", "kana": "くりかえす", "id": "Berulang kali"}, {"page": 1, "no": "31", "jp": "熱中症", "kana": "ねっちゅうしょう", "id": "Sengatan panas"}, {"page": 1, "no": "32", "jp": "体内の水分", "kana": "たいないのすいぶん", "id": "Keseimbangan air"}, {"page": 1, "no": "33", "jp": "塩分のバランス", "kana": "えんぶんのバランス", "id": "Keseimbangan garam"}, {"page": 1, "no": "34", "jp": "体温", "kana": "たいおん", "id": "Suhu tubuh"}, {"page": 1, "no": "35", "jp": "崩れる", "kana": "くずれる", "id": "Terganggu"}, {"page": 1, "no": "36", "jp": "激突", "kana": "げきとつ", "id": "Benturan"}, {"page": 1, "no": "37", "jp": "移動中", "kana": "いどうちゅう", "id": "Sedang bergerak"}, {"page": 1, "no": "38", "jp": "目標", "kana": "もくひょう", "id": "Tujuan"}, {"page": 1, "no": "39", "jp": "活動", "kana": "かつどう", "id": "Kegiatan / aktivitas"}, {"page": 1, "no": "40", "jp": "順書", "kana": "じゅんしょ", "id": "Prosedur"}], "page2": [{"page": 2, "no": "41", "jp": "保ちます", "kana": "たもちます", "id": "menjaga"}, {"page": 2, "no": "42", "jp": "道具", "kana": "どうぐ", "id": "peralatan"}, {"page": 2, "no": "43", "jp": "動線", "kana": "どうせん", "id": "aliran kerja"}, {"page": 2, "no": "44", "jp": "枠", "kana": "わく", "id": "bingkai"}, {"page": 2, "no": "45", "jp": "故障", "kana": "こしょう", "id": "rusak/kerusakan"}, {"page": 2, "no": "46", "jp": "感染症", "kana": "かんせんしょう", "id": "penyakit infeksi"}, {"page": 2, "no": "47", "jp": "保護メガネ", "kana": "保護メガネ", "id": "Kacamata pelindung"}, {"page": 2, "no": "48", "jp": "耳栓", "kana": "みみせん", "id": "Penutup telinga"}, {"page": 2, "no": "49", "jp": "ゴム手袋", "kana": "ゴムてぶくろ", "id": "Sarung tangan karet"}, {"page": 2, "no": "50", "jp": "ミトン手袋", "kana": "ミトンてぶくろ", "id": "Sarung tangan mitten"}, {"page": 2, "no": "51", "jp": "耐熱エプロン", "kana": "たいねつアプロン", "id": "Celemek tahan panas"}, {"page": 2, "no": "52", "jp": "メクセル手袋", "kana": "メクセルてぶくろ", "id": "Sarung tangan mexel"}, {"page": 2, "no": "53", "jp": "安全靴", "kana": "あんぜんぐつ", "id": "Sepatu keselamatan"}, {"page": 2, "no": "54", "jp": "くさり手袋", "kana": "くさりてぶくろ", "id": "Sarung tangan besi"}, {"page": 2, "no": "55", "jp": "カバー付き長靴", "kana": "カバーつきながぐつ", "id": "Sepatu bot dengan penutup"}, {"page": 2, "no": "56", "jp": "高所場所", "kana": "こうしょばしょ", "id": "tempat yang tinggi"}, {"page": 2, "no": "57", "jp": "薬品", "kana": "やくひん", "id": "obat"}, {"page": 2, "no": "58", "jp": "微粉", "kana": "びふん", "id": "bubuk halus"}, {"page": 2, "no": "59", "jp": "高圧洗浄", "kana": "こうあつせんじょう", "id": "pencucian bertekanan tinggi"}, {"page": 2, "no": "60", "jp": "液体", "kana": "えきたい", "id": "cairan"}, {"page": 2, "no": "61", "jp": "騒音", "kana": "そうおん", "id": "kebisingan"}, {"page": 2, "no": "62", "jp": "繊維", "kana": "せんい", "id": "serat"}, {"page": 2, "no": "63", "jp": "編み", "kana": "あみ", "id": "rajutan"}, {"page": 2, "no": "64", "jp": "つま先", "kana": "つまさき", "id": "jari kaki"}, {"page": 2, "no": "65", "jp": "かかとに", "kana": "", "id": "dengan tumit"}, {"page": 2, "no": "66", "jp": "鋼板", "kana": "こうばん", "id": "pelat baja"}, {"page": 2, "no": "67", "jp": "装着", "kana": "そうちゃく", "id": "lampiran"}, {"page": 2, "no": "68", "jp": "ステンレス鋼", "kana": "ステンレスこう", "id": "besi tahan karat"}, {"page": 2, "no": "69", "jp": "耐油", "kana": "たいゆ", "id": "tahan minyak"}, {"page": 2, "no": "70", "jp": "靴底", "kana": "くつぞこ", "id": "sol sepatu"}, {"page": 2, "no": "71", "jp": "上部", "kana": "じょうぶ", "id": "bagian atas"}, {"page": 2, "no": "72", "jp": "難聴", "kana": "なんちょう", "id": "gangguan pendengaran"}, {"page": 2, "no": "73", "jp": "共同", "kana": "きょうどう", "id": "kerja sama"}, {"page": 2, "no": "74", "jp": "よそ見", "kana": "よそみ", "id": "mengalihkan pandangan"}, {"page": 2, "no": "75", "jp": "無駄話", "kana": "ムダはなし", "id": "pembicaraan kosong"}, {"page": 2, "no": "76", "jp": "横断方法", "kana": "おうだんほうほう", "id": "metode penyeberangan"}, {"page": 2, "no": "77", "jp": "指差呼称", "kana": "しさこしょう", "id": "tunjuk dan ucap"}, {"page": 2, "no": "78", "jp": "合図", "kana": "あいず", "id": "tanda/isyarat"}, {"page": 2, "no": "79", "jp": "信号", "kana": "しんご", "id": "sinyal"}, {"page": 2, "no": "80", "jp": "標識", "kana": "ひょうしき", "id": "tanda"}, {"page": 2, "no": "81", "jp": "作業対象", "kana": "さぎょうたいしょう", "id": "benda kerja"}, {"page": 2, "no": "82", "jp": "理解する", "kana": "りかいする", "id": "memahami"}, {"page": 2, "no": "83", "jp": "補足資料", "kana": "ほそくしりょう", "id": "materi tambahan"}, {"page": 2, "no": "84", "jp": "参照", "kana": "さんしょう", "id": "referensi"}, {"page": 2, "no": "85", "jp": "落ち着いて", "kana": "おちついて", "id": "tenang"}, {"page": 2, "no": "86", "jp": "無理", "kana": "むり", "id": "memaksakan diri"}], "page3": [{"page": 3, "no": "87", "jp": "始業前点検", "kana": "しぎょうまえてんけん", "id": "inspeksi pra-operasional"}, {"page": 3, "no": "88", "jp": "異常", "kana": "いじょう", "id": "kelainan"}, {"page": 3, "no": "89", "jp": "安定", "kana": "あんてい", "id": "stabil"}, {"page": 3, "no": "90", "jp": "振動", "kana": "しんどう", "id": "getaran"}, {"page": 3, "no": "91", "jp": "ボルト", "kana": "", "id": "baut"}, {"page": 3, "no": "92", "jp": "ネジ", "kana": "", "id": "sekrup"}, {"page": 3, "no": "93", "jp": "部品", "kana": "びひん", "id": "suku cadang"}, {"page": 3, "no": "94", "jp": "点灯", "kana": "てんとう", "id": "dinyalakan"}, {"page": 3, "no": "95", "jp": "消灯", "kana": "しょうとう", "id": "dimatikan"}, {"page": 3, "no": "96", "jp": "対応", "kana": "たいおう", "id": "tindakan"}, {"page": 3, "no": "97", "jp": "停止", "kana": "ていし", "id": "berhenti"}, {"page": 3, "no": "98", "jp": "取り除く", "kana": "とりのぞく", "id": "mengatasi"}, {"page": 3, "no": "99", "jp": "電源", "kana": "でんげん", "id": "tombol daya"}, {"page": 3, "no": "100", "jp": "非常停止ボタン", "kana": "ひじょうていしボタン", "id": "tombol stop darurat"}, {"page": 3, "no": "101", "jp": "操作盤", "kana": "そうさばん", "id": "panel kontrol"}, {"page": 3, "no": "102", "jp": "安全装置", "kana": "あんぜんそうち", "id": "alat pengaman"}, {"page": 3, "no": "103", "jp": "自動的", "kana": "じどうてき", "id": "secara otomatis"}, {"page": 3, "no": "104", "jp": "仕組み", "kana": "しくみ", "id": "struktur"}, {"page": 3, "no": "105", "jp": "フェールセーフ", "kana": "", "id": "gagal-aman"}, {"page": 3, "no": "106", "jp": "修理", "kana": "しゅうり", "id": "memperbaiki"}, {"page": 3, "no": "107", "jp": "チェーン", "kana": "", "id": "rantai"}, {"page": 3, "no": "108", "jp": "故障対応中", "kana": "こしょうたいおうちゅう", "id": "sedang diperbaiki"}, {"page": 3, "no": "109", "jp": "メンテナンス", "kana": "", "id": "pemeliharaan"}, {"page": 3, "no": "110", "jp": "計画", "kana": "けいかく", "id": "rencana"}, {"page": 3, "no": "111", "jp": "整備", "kana": "せいび", "id": "pemeliharaan"}, {"page": 3, "no": "112", "jp": "生産", "kana": "せいさん", "id": "produksi"}, {"page": 3, "no": "113", "jp": "塩素系の洗剤", "kana": "えんそけいのせんざい", "id": "detergen berbahan dasar klorin"}, {"page": 3, "no": "114", "jp": "酸性洗剤", "kana": "さんせいせんざい", "id": "detergen asam"}, {"page": 3, "no": "115", "jp": "有毒な塩素 ガス", "kana": "ゆうどくなえんそガス", "id": "gas klorin beracun"}, {"page": 3, "no": "116", "jp": "発生", "kana": "はっせい", "id": "menghasilkan"}, {"page": 3, "no": "117", "jp": "消毒用アルコール", "kana": "しょうどくようアルコール", "id": "Alkohol disinfektan"}, {"page": 3, "no": "118", "jp": "同時に", "kana": "どうじに", "id": "pada saat yang sama"}, {"page": 3, "no": "119", "jp": "火災", "kana": "かさい", "id": "kebakaran"}, {"page": 3, "no": "120", "jp": "異常事態", "kana": "いじょうじたい", "id": "situasi abnormal"}, {"page": 3, "no": "121", "jp": "判断", "kana": "はんだん", "id": "keputusan"}, {"page": 3, "no": "122", "jp": "二次災害", "kana": "にじさいがい", "id": "kecelakaan sekunder"}, {"page": 3, "no": "123", "jp": "定期的", "kana": "てきてき", "id": "secara rutin"}, {"page": 3, "no": "124", "jp": "日頃", "kana": "ひごろ", "id": "setiap hari"}, {"page": 3, "no": "125", "jp": "訓練", "kana": "くんれん", "id": "pelatihan"}, {"page": 3, "no": "126", "jp": "避難訓練", "kana": "ひなんくんれん", "id": "latihan evakuasi"}, {"page": 3, "no": "127", "jp": "想定した避難訓練", "kana": "そうていしたひなんくんれん", "id": "latihan evakuasi bencana"}, {"page": 3, "no": "128", "jp": "レバーが ぐらぐらします", "kana": "", "id": "Tuasnya bergetar"}, {"page": 3, "no": "129", "jp": "事例", "kana": "じれい", "id": "kasus"}, {"page": 3, "no": "130", "jp": "社内", "kana": "しゃない", "id": "Di dalam perusahaan"}], "page4": [{"page": 4, "no": "131", "jp": "身近", "kana": "みじか", "id": "diri sendiri"}, {"page": 4, "no": "132", "jp": "社外", "kana": "しゃがい", "id": "Di luar perusahaan"}, {"page": 4, "no": "133", "jp": "ヒヤリ・ハット", "kana": "", "id": "nyaris celaka"}, {"page": 4, "no": "134", "jp": "ハインリッヒの法則", "kana": "ハインリッヒのほうりつ", "id": "hukum hennrich"}, {"page": 4, "no": "135", "jp": "体験した", "kana": "たいけんした", "id": "mengalami"}, {"page": 4, "no": "136", "jp": "危険予知訓練", "kana": "きけんよちくんれん", "id": "Latihan Prediksi Bahaya"}, {"page": 4, "no": "137", "jp": "実際", "kana": "じっさい", "id": "sebenarnya"}, {"page": 4, "no": "138", "jp": "潜在的な危険", "kana": "せんざいてきなきけん", "id": "potensi bahaya"}, {"page": 4, "no": "139", "jp": "酸欠になる", "kana": "さんけつになる", "id": "kekurangan oksigen"}, {"page": 4, "no": "140", "jp": "有害物にやられる", "kana": "ゆうがいぶつやられる", "id": "terkena zat berbahaya"}, {"page": 4, "no": "141", "jp": "状況", "kana": "じょうきょう", "id": "situasi"}, {"page": 4, "no": "142", "jp": "対策", "kana": "たいさく", "id": "penanganan"}, {"page": 4, "no": "143", "jp": "姿勢", "kana": "しせい", "id": "sikap"}, {"page": 4, "no": "144", "jp": "イラスト", "kana": "", "id": "ilustrasi"}, {"page": 4, "no": "145", "jp": "示した", "kana": "しめした", "id": "diindikasikan"}, {"page": 4, "no": "146", "jp": "警戒", "kana": "けいかい", "id": "kewaspadaan"}, {"page": 4, "no": "147", "jp": "積まれた", "kana": "つまれた", "id": "menumpuk"}, {"page": 4, "no": "148", "jp": "煮物", "kana": "にもの", "id": "makanan rebus"}, {"page": 4, "no": "149", "jp": "ガスコンロ", "kana": "", "id": "Tungku gas"}, {"page": 4, "no": "150", "jp": "室内", "kana": "しつない", "id": "dalam"}, {"page": 4, "no": "151", "jp": "トレー", "kana": "", "id": "baki"}, {"page": 4, "no": "152", "jp": "両手", "kana": "りょうて", "id": "kedua tangan"}, {"page": 4, "no": "153", "jp": "通路", "kana": "つうろ", "id": "lorong / jalan"}, {"page": 4, "no": "154", "jp": "空箱", "kana": "からばこ", "id": "kotak kosong"}, {"page": 4, "no": "155", "jp": "つまずき", "kana": "", "id": "tersandung"}, {"page": 4, "no": "156", "jp": "転倒", "kana": "てんとう", "id": "jatuh"}, {"page": 4, "no": "157", "jp": "重ねて", "kana": "かさねて", "id": "tumpuk"}, {"page": 4, "no": "158", "jp": "数", "kana": "かず", "id": "jumlah"}, {"page": 4, "no": "159", "jp": "突然", "kana": "とつぜん", "id": "tiba-tiba"}, {"page": 4, "no": "160", "jp": "異物の除去", "kana": "いぶつのじょきょ", "id": "mengeluarkan benda asing"}, {"page": 4, "no": "161", "jp": "確実", "kana": "かくじつ", "id": "pastikan"}, {"page": 4, "no": "162", "jp": "作業台", "kana": "さぎょうだい", "id": "meja kerja"}, {"page": 4, "no": "163", "jp": "押し板", "kana": "おしいた", "id": "papan dorong"}, {"page": 4, "no": "164", "jp": "止金具", "kana": "とめかなぐ", "id": "pengikat / pengunci"}, {"page": 4, "no": "165", "jp": "鉄板", "kana": "てっぱん", "id": "plat besi"}, {"page": 4, "no": "166", "jp": "鍋", "kana": "なべ", "id": "panci"}, {"page": 4, "no": "167", "jp": "釜", "kana": "かま", "id": "ketel"}, {"page": 4, "no": "168", "jp": "膝", "kana": "ひざ", "id": "lutut"}, {"page": 4, "no": "169", "jp": "曲げて", "kana": "まげて", "id": "membengkokkan"}, {"page": 4, "no": "170", "jp": "抱えて", "kana": "かかえて", "id": "tahan, peluk"}, {"page": 4, "no": "171", "jp": "伸ばす", "kana": "のばす", "id": "menggeliat, memanjangkan"}, {"page": 4, "no": "172", "jp": "生あん工程", "kana": "せいあんこうてい", "id": "proses pasta kacang mentah"}, {"page": 4, "no": "173", "jp": "診断", "kana": "しんだん", "id": "diagnosa"}, {"page": 4, "no": "174", "jp": "汗", "kana": "あせ", "id": "keringat"}, {"page": 4, "no": "175", "jp": "安静", "kana": "あんせい", "id": "istirahat"}, {"page": 4, "no": "176", "jp": "緩める", "kana": "ゆるめる", "id": "melonggarkan"}], "page5": [{"page": 5, "no": "177", "jp": "脇の下", "kana": "わきのした", "id": "ketiak"}, {"page": 5, "no": "178", "jp": "足の付け根", "kana": "あしのつけね", "id": "pangkal kaki"}, {"page": 5, "no": "179", "jp": "スポーツドリンク", "kana": "", "id": "minuman olahraga"}, {"page": 5, "no": "180", "jp": "激突", "kana": "げきとつ", "id": "Bentrokan / tabrakan"}, {"page": 5, "no": "181", "jp": "一時停止", "kana": "いちじていし", "id": "berhenti sementara"}, {"page": 5, "no": "182", "jp": "運転者", "kana": "うんてんしゃ", "id": "pengemudi"}, {"page": 5, "no": "63-64 • 1", "jp": "立入禁止", "kana": "たちいりきんし", "id": "dilarangan masuk"}, {"page": 5, "no": "63-64 • 2", "jp": "走ることを禁止", "kana": "はしることをきんし", "id": "dilarang berlari"}, {"page": 5, "no": "63-64 • 3", "jp": "開放厳禁", "kana": "かいほうげんきん", "id": "dilarang keras untuk dibuka"}, {"page": 5, "no": "63-64 • 4", "jp": "手で触れることを禁止す", "kana": "てでふれることをきんし", "id": "dilarang menyentuh dengan tangan"}, {"page": 5, "no": "63-64 • 5", "jp": "点検中", "kana": "てんけんちゅう", "id": "sedang diperiksa"}, {"page": 5, "no": "63-64 • 6", "jp": "スイッチをいれるな", "kana": "", "id": "jangan hidupkan saklarnya"}, {"page": 5, "no": "63-64 • 7", "jp": "手を触れるな", "kana": "てをふれるな", "id": "Jangan sentuh"}, {"page": 5, "no": "63-64 • 8", "jp": "はさまれ注意", "kana": "はさまれちゅうい", "id": "Hati-hati terjepit"}, {"page": 5, "no": "63-64 • 9", "jp": "火傷注意", "kana": "やけどちゅうい", "id": "Hati-hati terhadap luka bakar"}, {"page": 5, "no": "63-64 • 10", "jp": "高温注意", "kana": "こうおんちゅうい", "id": "Hati-hati terhadap suhu tinggi"}, {"page": 5, "no": "63-64 • 11", "jp": "足元注意", "kana": "あしもとちゅうい", "id": "Perhatikan langkahmu"}, {"page": 5, "no": "63-64 • 12", "jp": "危険転倒注意", "kana": "きけんてんとうちゅうい", "id": "Bahaya terjatuh"}, {"page": 5, "no": "63-64 • 13", "jp": "開口部注意", "kana": "かいこうぶちゅうい", "id": "Hati-hati dengan bukaan"}, {"page": 5, "no": "63-64 • 14", "jp": "転落注意", "kana": "てんらくちゅうい", "id": "Hati-hati agar tidak jatuh"}, {"page": 5, "no": "63-64 • 15", "jp": "切断注意", "kana": "せつだんちゅうい", "id": "Hati-hati dalam memotong"}, {"page": 5, "no": "63-64 • 16", "jp": "回転物に手をだすな", "kana": "かいてんもんてをだすな", "id": "Jangan menyentuh benda berputar"}, {"page": 5, "no": "63-64 • 17", "jp": "感電注意", "kana": "かんでんちゅうい", "id": "Hati-hati terhadap sengatan listrik"}, {"page": 5, "no": "63-64 • 18", "jp": "頭上注意", "kana": "ずじょうちゅうい", "id": "perhatikan kepalamu"}, {"page": 5, "no": "63-64 • 19", "jp": "ゴーグル着用", "kana": "ゴーグルちゃくよう", "id": "Mengenakan kacamata"}, {"page": 5, "no": "63-64 • 20", "jp": "保護メガネ着用", "kana": "ほごめがねちゃくよう", "id": "Kenakan kacamata pengaman"}, {"page": 5, "no": "63-64 • 21", "jp": "非常口", "kana": "ひじょうぐち", "id": "pintu darurat"}, {"page": 5, "no": "63-64 • 22", "jp": "消火器", "kana": "しょうかき", "id": "alat pemadam api"}]};
+const STORAGE_KEY = "kotoba_pm_bab3_hal12345_ratings";
+let ratings = {};
+try { const saved = localStorage.getItem(STORAGE_KEY); if (saved) ratings = JSON.parse(saved); } catch (e) {}
+
+let activePage = "all";
+let filter = "all";
+let isShuffled = false;
+let order = [];
+let index = 0;
+let flipped = false;
+
+const $ = id => document.getElementById(id);
+const keyOf = item => `p${item.page}_${item.no}`;
+
+function saveRatings() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ratings)); } catch (e) {}
+}
+
+function getPageItems() {
+  return DECKS[activePage] || DECKS.all;
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function rebuildOrder(keepIndex = false) {
+  const base = getPageItems();
+  let list = base;
+  if (filter === "known") list = base.filter(it => ratings[keyOf(it)] === "known");
+  else if (filter === "missed") list = base.filter(it => ratings[keyOf(it)] === "missed");
+  order = isShuffled ? shuffleArray(list) : list;
+  if (!keepIndex || index >= order.length) index = 0;
+  flipped = false;
+}
+
+function updateTabsAndCounts() {
+  const base = getPageItems();
+  let knownCount = 0, missedCount = 0;
+  base.forEach(it => {
+    const st = ratings[keyOf(it)];
+    if (st === "known") knownCount++;
+    else if (st === "missed") missedCount++;
+  });
+
+  const pageMeta = {
+    page1: ["Halaman 1 (1–40)", "Halaman 1 (Nomor 1–40)", "daftar Halaman 1"],
+    page2: ["Halaman 2 (41–86)", "Halaman 2 (Nomor 41–86)", "daftar Halaman 2"],
+    page3: ["Halaman 3 (87–130)", "Halaman 3 (Nomor 87–130)", "daftar Halaman 3"],
+    page4: ["Halaman 4 (131–176)", "Halaman 4 (Nomor 131–176)", "daftar Halaman 4"],
+    page5: ["Halaman 5 (177–182 & 63–64)", "Halaman 5 (177–182 & 63–64)", "daftar Halaman 5"],
+    all:   ["Semua (1–5)", "Semua Halaman (1–5)", "daftar lengkap kosakata"]
+  };
+  const [btnLabel, subLabel, listLabel] = pageMeta[activePage] || pageMeta.all;
+
+  $("pageSelectBtn").innerHTML = `<span>📄 Halaman: ${btnLabel}</span><span aria-hidden="true">▾</span>`;
+  $("pageSelectBtn").classList.toggle("active-filter", activePage !== "all");
+  document.querySelectorAll(".page-option").forEach(opt => {
+    const isSel = opt.dataset.page === activePage;
+    opt.classList.toggle("selected", isSel);
+    opt.setAttribute("aria-selected", isSel ? "true" : "false");
+  });
+
+  $("tabAll").textContent = `📚 Semua (${base.length})`;
+  $("tabMissed").textContent = `× Belum Hafal (${missedCount})`;
+  $("tabKnown").textContent = `✓ Sudah Hafal (${knownCount})`;
+  document.querySelectorAll(".deck-tab").forEach(t => t.classList.toggle("active", t.dataset.filter === filter));
+
+  $("deckSub").textContent = `${subLabel} • ${base.length} kosakata • Flashcard hafalan`;
+  $("listSummary").textContent = `📖 Lihat ${listLabel} (${base.length} kata) & status hafalan`;
+}
+
+function renderTable() {
+  const base = getPageItems();
+  $("tbody").innerHTML = base.map(it => {
+    const st = ratings[keyOf(it)];
+    const badge = st === "known"
+      ? `<span class="badge-sm known">✓ Hafal</span>`
+      : st === "missed"
+      ? `<span class="badge-sm missed">× Ulang</span>`
+      : `<span class="badge-sm new">Belum dinilai</span>`;
+    return `<tr>
+      <td>${it.no}</td>
+      <td><span class="page-pill">Hal. ${it.page}</span></td>
+      <td><b>${it.jp}</b><br><span style="color:#aab8d4">${it.kana}</span></td>
+      <td>${it.id}</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join("");
+}
+
+function updateBadge(el, status) {
+  if (status === "known") {
+    el.textContent = "✓ Sudah hafal";
+    el.className = "status-badge known";
+    el.style.display = "inline-block";
+  } else if (status === "missed") {
+    el.textContent = "× Belum hafal";
+    el.className = "status-badge missed";
+    el.style.display = "inline-block";
+  } else {
+    el.style.display = "none";
+  }
+}
+
+function render() {
+  updateTabsAndCounts();
+  renderTable();
+
+  if (order.length === 0) {
+    $("card").style.display = "none";
+    $("navControls").style.display = "none";
+    $("rateControls").style.display = "none";
+    $("emptyState").classList.add("show");
+    $("counter").textContent = "Kartu 0 / 0";
+    $("bar").style.width = "0%";
+    $("emptyText").textContent = filter === "missed"
+      ? "Belum ada kartu di daftar 'Belum Hafal'. Kerja bagus!"
+      : "Belum ada kartu di daftar 'Sudah Hafal'. Tandai kartu yang sudah kamu ingat.";
+    return;
+  }
+
+  $("card").style.display = "block";
+  $("navControls").style.display = "flex";
+  $("rateControls").style.display = "flex";
+  $("emptyState").classList.remove("show");
+
+  const item = order[index];
+  const st = ratings[keyOf(item)];
+  const mode = $("mode").value;
+
+  $("counter").textContent = `Kartu ${index + 1} / ${order.length}`;
+  $("bar").style.width = `${(index + 1) / order.length * 100}%`;
+  $("card").classList.toggle("flipped", flipped);
+
+  const tagText = `Hal. ${item.page} • No. ${item.no}`;
+  $("frontPageTag").textContent = tagText;
+  $("backPageTag").textContent = tagText;
+
+  updateBadge($("frontBadge"), st);
+  updateBadge($("backBadge"), st);
+  $("known").classList.toggle("selected", st === "known");
+  $("missed").classList.toggle("selected", st === "missed");
+
+  if (mode === "jp") {
+    $("frontLabel").textContent = "Jepang • Tebak artinya";
+    $("front").textContent = item.jp;
+    $("frontKana").textContent = item.kana;
+    $("backLabel").textContent = "Bahasa Indonesia";
+    $("back").textContent = item.id;
+    $("backKana").textContent = "";
+  } else {
+    $("frontLabel").textContent = "Bahasa Indonesia • Tebak Jepang";
+    $("front").textContent = item.id;
+    $("frontKana").textContent = "";
+    $("backLabel").textContent = "Bahasa Jepang";
+    $("back").textContent = item.jp;
+    $("backKana").textContent = item.kana;
+  }
+}
+
+function flip() { if (order.length) { flipped = !flipped; render(); } }
+function move(n) { if (order.length) { index = (index + n + order.length) % order.length; flipped = false; render(); } }
+
+function rateCard(status) {
+  if (!order.length) return;
+  const item = order[index];
+  ratings[keyOf(item)] = status;
+  saveRatings();
+  if (filter !== "all" && status !== filter) {
+    order.splice(index, 1);
+    if (index >= order.length) index = 0;
+    flipped = false;
+    render();
+  } else {
+    move(1);
+  }
+}
+
+function closePageMenu() {
+  $("pageMenu").classList.remove("open");
+  $("pageSelectBtn").setAttribute("aria-expanded", "false");
+}
+
+$("pageSelectBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  const open = $("pageMenu").classList.toggle("open");
+  $("pageSelectBtn").setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+document.querySelectorAll(".page-option").forEach(opt => {
+  opt.addEventListener("click", () => {
+    activePage = opt.dataset.page;
+    filter = "all";
+    closePageMenu();
+    rebuildOrder(false);
+    render();
+  });
+});
+
+document.addEventListener("click", e => {
+  if (!$("pageSelectWrap").contains(e.target)) closePageMenu();
+});
+
+$("card").addEventListener("click", flip);
+$("flip").addEventListener("click", flip);
+$("card").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("mode").onchange = () => { flipped = false; render(); };
+
+$("shuffle").onclick = () => {
+  isShuffled = !isShuffled;
+  $("shuffle").textContent = isShuffled ? "🔀 Acak: ON" : "🔀 Acak: OFF";
+  $("shuffle").classList.toggle("toggle-on", isShuffled);
+  rebuildOrder(false);
+  render();
+};
+
+$("reset").onclick = () => {
+  if (!confirm("Hapus semua tanda 'Sudah hafal' & 'Belum hafal' lalu mulai dari awal?")) return;
+  ratings = {};
+  saveRatings();
+  activePage = "all";
+  filter = "all";
+  isShuffled = false;
+  $("shuffle").textContent = "🔀 Acak: OFF";
+  $("shuffle").classList.remove("toggle-on");
+  rebuildOrder(false);
+  render();
+};
+
+$("known").onclick = () => rateCard("known");
+$("missed").onclick = () => rateCard("missed");
+
+document.querySelectorAll(".deck-tab").forEach(tab => {
+  tab.onclick = () => {
+    filter = tab.dataset.filter;
+    rebuildOrder(false);
+    render();
+  };
+});
+
+$("backToAll").onclick = () => {
+  filter = "all";
+  rebuildOrder(false);
+  render();
+};
+
+rebuildOrder(false);
+render();
+
+const DEFAULT_YT_ID = "e9T3-4CW3yM";
+const YT_KEY = "kotoba_pm_bab3_yt_url";
+const SPOTIFY_KEY = "kotoba_pm_bab3_spotify_url";
+const DEFAULT_SPOTIFY = "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M";
+
+let currentYtId = DEFAULT_YT_ID;
+let musicSource = "youtube";
+let player, isPlaying = false, ytReady = false;
+
+function extractYouTubeId(raw) {
+  const val = (raw || "").trim();
+  if (!val) return null;
+  if (/^[A-Za-z0-9_-]{11}$/.test(val)) return val;
+  try {
+    const url = new URL(val);
+    if (url.hostname.includes("youtu.be")) {
+      const id = url.pathname.split("/").filter(Boolean)[0];
+      return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    }
+    if (url.hostname.includes("youtube.com") || url.hostname.includes("youtube-nocookie.com")) {
+      const v = url.searchParams.get("v");
+      if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      const parts = url.pathname.split("/").filter(Boolean);
+      const idx = parts.findIndex(p => ["embed", "shorts", "live", "v"].includes(p));
+      if (idx >= 0 && parts[idx + 1] && /^[A-Za-z0-9_-]{11}$/.test(parts[idx + 1])) return parts[idx + 1];
+    }
+  } catch (e) {}
+  const m = val.match(/(?:v=|\/)([A-Za-z0-9_-]{11})(?:[?&/#]|$)/);
+  return m ? m[1] : null;
+}
+
+function setYtStatus(msg) {
+  $("ytStatus").innerHTML = msg;
+}
+
+let ytFallbackMode = false;
+
+function useDirectIframeFallback(id, autoPlay = false, reason = "") {
+  ytFallbackMode = true;
+  const wrap = $("ytWrap");
+  wrap.innerHTML = `<iframe id="ytDirectFrame" src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${autoPlay ? "&autoplay=1" : ""}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  wrap.classList.remove("hidden");
+  $("toggleVideo").textContent = "Sembunyikan Video";
+  $("toggleMusic").disabled = false;
+  $("toggleMusic").textContent = "↗ Buka YouTube";
+  const openUrl = `https://www.youtube.com/watch?v=${id}`;
+  setYtStatus(`Video aktif (mode embed langsung): <code>${id}</code>${reason ? " • " + reason : ""} • <a href="${openUrl}" target="_blank" rel="noopener noreferrer" style="color:#7de3ef">Buka di youtube.com ↗</a>`);
+}
+
+function loadYouTubeVideo(raw, autoPlay = false, showNotice = false) {
+  const id = extractYouTubeId(raw);
+  if (!id) {
+    if (showNotice) alert("Link atau ID video YouTube tidak dikenali. Contoh: https://youtu.be/e9T3-4CW3yM");
+    return false;
+  }
+  currentYtId = id;
+  const canonicalUrl = `https://www.youtube.com/watch?v=${id}`;
+  $("ytInput").value = canonicalUrl;
+  try { localStorage.setItem(YT_KEY, canonicalUrl); } catch (e) {}
+
+  if (ytReady && player && typeof player.loadVideoById === "function" && !ytFallbackMode) {
+    if (autoPlay) player.loadVideoById({ videoId: id });
+    else player.cueVideoById({ videoId: id });
+    try { player.setVolume(parseInt($("vol").value, 10)); } catch (e) {}
+    setYtStatus(`Video aktif: <code>${id}</code> • ${autoPlay ? "Memutar..." : "Siap diputar"} • <a href="${canonicalUrl}" target="_blank" rel="noopener noreferrer" style="color:#7de3ef">Buka di youtube.com ↗</a>`);
+  } else {
+    useDirectIframeFallback(id, autoPlay);
+  }
+  return true;
+}
+
+const tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+setTimeout(() => {
+  if (!ytReady && musicSource === "youtube") {
+    useDirectIframeFallback(currentYtId, false, "API diblokir/offline di browser lokal");
+  }
+}, 2500);
+
+window.onYouTubeIframeAPIReady = function() {
+  if (ytFallbackMode) return;
+  try {
+    player = new YT.Player("ytPlayer", {
+      videoId: currentYtId,
+      playerVars: { autoplay: 0, loop: 1, playlist: currentYtId, controls: 1, rel: 0, origin: location.origin && location.origin !== "null" ? location.origin : undefined },
+      events: {
+        onReady: function() {
+          ytReady = true;
+          try { player.setVolume(parseInt($("vol").value, 10)); } catch (e) {}
+          if (musicSource === "youtube") {
+            $("toggleMusic").disabled = false;
+            $("toggleMusic").textContent = "▶ Putar Musik";
+          }
+          setYtStatus(`Video aktif: <code>${currentYtId}</code> • Siap diputar • <a href="https://www.youtube.com/watch?v=${currentYtId}" target="_blank" rel="noopener noreferrer" style="color:#7de3ef">Buka di youtube.com ↗</a>`);
+        },
+        onStateChange: function(e) {
+          if (e.data === YT.PlayerState.PLAYING) {
+            isPlaying = true;
+            $("toggleMusic").textContent = "⏸ Jeda Musik";
+            $("toggleMusic").classList.add("playing");
+            setYtStatus(`Sedang diputar: <code>${currentYtId}</code>`);
+          } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+            isPlaying = false;
+            $("toggleMusic").textContent = "▶ Putar Musik";
+            $("toggleMusic").classList.remove("playing");
+            setYtStatus(`Dijeda: <code>${currentYtId}</code>`);
+          }
+        },
+        onError: function(e) {
+          const code = e && e.data;
+          let msg = "tidak bisa diputar di embed";
+          if (code === 101 || code === 150) msg = "pemilik video membatasi embed (error 150/101)";
+          else if (code === 100) msg = "video tidak ditemukan / dihapus (error 100)";
+          else if (code === 153) msg = "diblokir origin file:// (error 153)";
+          setYtStatus(`Gagal memuat <code>${currentYtId}</code>: ${msg}. <a href="https://www.youtube.com/watch?v=${currentYtId}" target="_blank" rel="noopener noreferrer" style="color:#7de3ef">Buka di youtube.com ↗</a>`);
+        }
+      }
+    });
+  } catch (e) {
+    useDirectIframeFallback(currentYtId, false, "buka lewat embed langsung");
+  }
+};
+
+function parseSpotifyToEmbed(raw) {
+  const val = (raw || "").trim();
+  if (!val) return null;
+  const uriMatch = val.match(/^spotify:(playlist|album|track|episode|show):([A-Za-z0-9]+)/i);
+  if (uriMatch) {
+    const [, kind, id] = uriMatch;
+    return {
+      embed: `https://open.spotify.com/embed/${kind}/${id}?utm_source=generator&theme=0`,
+      open: `https://open.spotify.com/${kind}/${id}`,
+      height: kind === "track" || kind === "episode" ? 152 : 232
+    };
+  }
+  try {
+    const url = new URL(val);
+    if (!url.hostname.includes("spotify.com")) return null;
+    const parts = url.pathname.split("/").filter(Boolean);
+    const intlIdx = parts.findIndex(p => p.startsWith("intl-"));
+    const cleanParts = intlIdx >= 0 ? parts.slice(intlIdx + 1) : parts;
+    if (cleanParts.length >= 2 && ["playlist", "album", "track", "episode", "show"].includes(cleanParts[0])) {
+      const [kind, id] = cleanParts;
+      return {
+        embed: `https://open.spotify.com/embed/${kind}/${id}?utm_source=generator&theme=0`,
+        open: `https://open.spotify.com/${kind}/${id}`,
+        height: kind === "track" || kind === "episode" ? 152 : 232
+      };
+    }
+  } catch (e) {}
+  return null;
+}
+
+function applySpotifySource(raw, showNotice = false) {
+  const parsed = parseSpotifyToEmbed(raw);
+  if (!parsed) {
+    if (showNotice) alert("Link/URI Spotify tidak dikenali. Gunakan link playlist, album, track, atau episode Spotify.");
+    return;
+  }
+  $("spotifyFrame").src = parsed.embed;
+  $("spotifyFrame").style.height = parsed.height + "px";
+  $("spotifyOpenApp").href = parsed.open;
+  $("spotifyInput").value = parsed.open;
+  try { localStorage.setItem(SPOTIFY_KEY, parsed.open); } catch (e) {}
+}
+
+function setMusicSource(srcName) {
+  musicSource = srcName;
+  const isYt = srcName === "youtube";
+  $("srcYt").classList.toggle("active", isYt);
+  $("srcSpotify").classList.toggle("active", !isYt);
+  $("ytControls").style.display = isYt ? "flex" : "none";
+  $("spotifyControls").style.display = isYt ? "none" : "flex";
+  $("ytStatus").style.display = isYt ? "block" : "none";
+  $("spotifyWrap").classList.toggle("hidden", isYt);
+  if (!isYt) {
+    $("ytWrap").classList.add("hidden");
+    $("toggleVideo").textContent = "Tampilkan Video";
+    if (player && isPlaying) player.pauseVideo();
+    $("toggleMusic").disabled = true;
+    $("toggleMusic").textContent = "🎧 Mode Spotify";
+  } else {
+    $("toggleMusic").disabled = !ytReady;
+    $("toggleMusic").textContent = ytReady ? (isPlaying ? "⏸ Jeda Musik" : "▶ Putar Musik") : "⏳ Memuat musik...";
+  }
+}
+
+try {
+  const savedYt = localStorage.getItem(YT_KEY);
+  const parsedId = extractYouTubeId(savedYt || "");
+  if (parsedId) {
+    currentYtId = parsedId;
+    $("ytInput").value = `https://www.youtube.com/watch?v=${parsedId}`;
+    setYtStatus(`Video aktif: <code>${parsedId}</code> • Memuat pemutar YouTube...`);
+  } else {
+    $("ytInput").value = `https://www.youtube.com/watch?v=${DEFAULT_YT_ID}`;
+  }
+  const savedSp = localStorage.getItem(SPOTIFY_KEY);
+  if (savedSp) applySpotifySource(savedSp, false);
+  else $("spotifyInput").value = DEFAULT_SPOTIFY;
+} catch (e) {}
+
+$("srcYt").addEventListener("click", () => setMusicSource("youtube"));
+$("srcSpotify").addEventListener("click", () => setMusicSource("spotify"));
+$("ytApply").addEventListener("click", () => {
+  if (loadYouTubeVideo($("ytInput").value, true, true)) {
+    $("ytWrap").classList.remove("hidden");
+    $("toggleVideo").textContent = "Sembunyikan Video";
+  }
+});
+$("ytInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (loadYouTubeVideo($("ytInput").value, true, true)) {
+      $("ytWrap").classList.remove("hidden");
+      $("toggleVideo").textContent = "Sembunyikan Video";
+    }
+  }
+});
+$("spotifyApply").addEventListener("click", () => applySpotifySource($("spotifyInput").value, true));
+$("spotifyInput").addEventListener("keydown", e => { if (e.key === "Enter") applySpotifySource($("spotifyInput").value, true); });
+
+$("toggleMusic").addEventListener("click", () => {
+  if (musicSource !== "youtube") return;
+  if (ytFallbackMode) {
+    window.open(`https://www.youtube.com/watch?v=${currentYtId}`, "_blank", "noopener,noreferrer");
+    return;
+  }
+  if (player && ytReady) {
+    if (isPlaying) player.pauseVideo();
+    else {
+      $("ytWrap").classList.remove("hidden");
+      $("toggleVideo").textContent = "Sembunyikan Video";
+      player.playVideo();
+    }
+  }
+});
+$("vol").addEventListener("input", (e) => { if (player && player.setVolume) player.setVolume(parseInt(e.target.value, 10)); });
+$("toggleVideo").addEventListener("click", () => { const hidden = $("ytWrap").classList.toggle("hidden"); $("toggleVideo").textContent = hidden ? "Tampilkan Video" : "Sembunyikan Video"; });
+
+/* Theme Picker Logic */
+const THEME_KEY = "kotoba_pm_bab3_bg_theme";
+function applyTheme(theme) {
+  const valid = ["default", "red", "lightgreen", "blue", "pink", "cream"];
+  const t = valid.includes(theme) ? theme : "default";
+  document.body.setAttribute("data-theme", t);
+  document.querySelectorAll(".theme-dot").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.theme === t);
+  });
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+document.querySelectorAll(".theme-dot").forEach(btn => {
+  btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+});
+try { applyTheme(localStorage.getItem(THEME_KEY) || "default"); } catch (e) { applyTheme("default"); }
+
+function triggerSaveFeedback() {
+  saveRatings();
+  try { localStorage.setItem(THEME_KEY, document.body.getAttribute("data-theme") || "default"); } catch (e) {}
+  const btn = $("saveTopBtn");
+  if (!btn) return;
+  const orig = btn.textContent;
+  btn.classList.add("saved");
+  btn.textContent = "✓ Tersimpan";
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => {
+    btn.classList.remove("saved");
+    btn.textContent = orig;
+  }, 1600);
+}
+$("saveTopBtn").addEventListener("click", triggerSaveFeedback);
+
+</script>
+</body>
+</html>
